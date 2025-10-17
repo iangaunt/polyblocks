@@ -1,0 +1,137 @@
+@use "sass:color";
+
+$poly-green: #133f2e;
+$poly-yellow: #edb21e;
+
+@font-face {
+    font-family: "Mona Sans";
+    src: url("./MonaSans.woff2");
+}
+
+@mixin flex {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+* {
+    font-family: "Mona Sans";
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow-y: hidden;
+}
+
+main {
+	width: 100vw;
+	position: relative;
+	margin: 0 auto;
+	overflow: hidden;
+	height: 100vh;
+}
+
+header {
+    @include flex;
+
+    background: linear-gradient($poly-green 0%, color.mix($poly-green, black, 90%) 100%);
+    height: 5%;
+    width: 100vw;
+    z-index: 200;
+
+    h1 {
+        font-stretch: ultra-expanded;
+        height: 100%;
+        text-align: center;
+        width: 100%;
+    }
+}
+
+h1 {
+	width: 400px;
+	position: relative;
+	margin: 0 auto;
+	color: #fff;
+	font-size: 1.8em;
+	line-height: 2.4em;
+}
+
+[mode='maker'] .mode-maker,
+[mode='edit'] .mode-edit,
+[mode='blockly'] .mode-blockly {
+	display: block;
+}
+
+.blockly-editor {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	transition: left 0.4s;
+	height: 100vh;
+	width: 100vw;
+	background-color: #eee;
+}
+
+.maker {
+	display: flex;
+	flex-flow: column;
+	justify-content: space-between;
+	height: 100vh;
+	width: 100vw;
+}
+
+.run-button {
+    @include flex;
+
+    background: $poly-yellow;
+    border: 0px;
+    border-radius: 10px;
+    bottom: 20px;
+    color: black;
+    font-size: 150%;
+    height: 4vh;
+    right: 0.5vw;
+    position: fixed;
+    top: 0.75vh;
+    transition: background 0.2s, width 0.2s;
+    width: 6.5%;
+
+    &:hover {
+        background: color.mix($poly-yellow, white, 80%);
+        width: 7%;
+    }
+}
+
+.blocklyToolbox {
+    background-color: rgb(100 100 100 / 0.1) !important;
+    width: 230px !important;
+}
+
+.blocklyFlyout.blocklyToolboxFlyout, 
+.blocklyFlyoutBackground {
+    background: transparent !important;
+}
+
+.blocklyToolboxCategoryContainer {
+    padding-top: 5px !important;
+}
+
+.blocklyToolboxCategory {
+    height: 100%;
+    transition: padding 0.15s !important;
+}
+
+.blocklyToolboxSelected {
+    padding: 10px;
+}
+
+.blocklyToolboxCategoryLabel {
+    font-family: "Mona Sans" !important;
+    font-size: 20px !important;
+}
+
+.maker>div {
+	display: flex;
+	justify-content: space-between;
+}
